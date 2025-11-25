@@ -1,0 +1,84 @@
+/* Přepínač motivu */
+.theme-toggle {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #000001ff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    color: #ffffff;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-round);
+    width: 45px;
+    height: 45px;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.15);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Hamburger menu */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: #000001ff;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+@media screen and (max-width: 1024px) {
+    .hamburger { display: flex; }
+}
+
+@media screen and (max-width: 600px) {
+    .theme-toggle { font-size: 1.2rem; }
+}
+
+/* Styly pro odkazy/tlačítka */
+.about-link, .view-all-link, .certificate-link, .doc-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-primary);
+    color: #000001ff;
+    padding: 0.8rem 2rem;
+    border-radius: var(--radius-sm);
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.view-all-link, .doc-download-btn {
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-primary);
+    width: auto;
+}
+
+.about-link { margin-top: var(--spacing-sm); }
+.doc-download-btn { width: 100%; padding: 0.7rem 1.5rem; }
+
+.about-link:hover, .certificate-link:hover {
+    background-color: #000001ff;
+    color: var(--color-primary);
+}
+
+.view-all-link:hover, .doc-download-btn:hover {
+    background-color: var(--color-primary);
+    color: #000001ff;
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arma Transport - Logistika a přeprava</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo-link" aria-label="Arma Transport - Domů">
+                <img class="logo" src="logo.svg" alt="Arma Transport Logo">
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="sluzby.html">Služby</a></li>
+                <li><a href="o-nas.html">O nás</a></li>
+                <li><a href="vozovy-park.html">Vozový park</a></li>
+                <li><a href="dokumenty.html">Dokumenty</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="theme-toggle" onclick="toggleTheme()" title="Přepnout světlý/tmavý režim" aria-label="Přepnout světlý/tmavý režim">
+                    <span class="theme-icon">☀️</span>
+                </button>
+                <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Otevřít/zavřít menu" aria-controls="navMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="carousel-container">
+        <button class="carousel-btn prev" onclick="prevSlide()" aria-label="Předchozí snímek">‹</button>
+        
+        <div class="carousel">
+            <div class="carouselSlide" id="slide1">
+                <img src="images/kamion1.jpg" alt="Globální logistika" loading="lazy">
+                <div class="slide-overlay">
+                    <h1>SPECIALISTÉ NA POSUVNÉ PODLAHY</h1>
+                    <p>Efektivní přeprava sypkých materiálů a paletového zboží</p>
+                </div>
+            </div>
+            
+            <div class="carouselSlide" id="slide2">
+                <img src="images/kamion2.jpg" alt="Moderní vozový park" loading="lazy">
+                <div class="slide-overlay">
+                    <h1>PRODEJ A DOPRAVA AGROPRODUKTŮ</h1>
+                    <p>Kompletní servis v oblasti biomasy a štěpky</p>
+                </div>
+            </div>
+            
+            <div class="carouselSlide" id="slide3">
+                <img src="images/kamion3.jpg" alt="Profesionální služby" loading="lazy">
+                <div class="slide-overlay">
+                    <h1>RODINNÁ FIRMA</h1>
+                    <p>Osobní přístup a spolehlivost již od roku 2018</p>
+                </div>
+            </div>
+        </div>
+        
+        <button class="carousel-btn next" onclick="nextSlide()" aria-label="Následující snímek">›</button>
+    </div>
+
+    <section class="certificates-section">
+        <div class="container">
+            <h2 class="section-title">CERTIFIKÁTY A DOKUMENTY</h2>
+            
+            <div class="certificates-grid">
+                <div class="certificate-card">
+                    <div class="certificate-icon">🚛</div>
+                    <h3>Eurolicence</h3>
+                    <p>Licence č. 060409 pro mezinárodní silniční nákladní přepravu pro cizí potřebu.</p>
+                    <a href="documents/licence-euro.pdf" class="certificate-link" target="_blank">Stáhnout PDF</a>
+                </div>
+                
+                <div class="certificate-card">
+                    <div class="certificate-icon">📄</div>
+                    <h3>Certifikát GMP+</h3>
+                    <p>Certifikace pro silniční přepravu krmiv a zajištění bezpečnosti krmiv (FSA).</p>
+                    <a href="documents/cert-gmp-cz.pdf" class="certificate-link" target="_blank">Stáhnout PDF</a>
+                </div>
+            </div>
+
+            <div class="certificates-footer">
+                <a href="dokumenty.html" class="view-all-link">Všechny dokumenty →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">O SPOLEČNOSTI ARMA</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Jsme stabilní rodinná firma, která se specializuje na přepravu sypkých hmot a agrokomodit. Disponujeme flotilou 15 moderních vozidel s návěsy s posuvnou podlahou.</p>
+                    <p>Pravidelně jezdíme do Německa, Francie, Itálie a dalších zemí EU. Zakládáme si na osobním přístupu a dlouhodobých vztazích s našimi více než 100 stálými klienty.</p>
+                    <a href="o-nas.html" class="about-link">Více o nás →</a>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">7+</div>
+                        <div class="stat-label">Let v podnikání</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Vozidel</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Hlavních zemí</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Spokojených klientů</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>ARMA TRANSPORT</h4>
+                    <p>Vedoucí poskytovatel logistických služeb v České republice.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>RYCHLÉ ODKAZY</h4>
+                    <ul>
+                        <li><a href="index.html">Domů</a></li>
+                        <li><a href="sluzby.html">Služby</a></li>
+                        <li><a href="vozovy-park.html">Vozový park</a></li>
+                        <li><a href="dokumenty.html">Dokumenty</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>KONTAKT</h4>
+                    <address style="font-style: normal;">
+                        <p>📍 Sídlo: Kaprova 42/14, Staré Město, 110 00 Praha</p>
+                        <p>📞 Tel: <a href="tel:+420601346655" style="color: inherit; text-decoration: none;">+420 601 346 655</a></p>
+                        <p>✉️ Email: <a href="mailto:armatransport@seznam.cz" style="color: inherit; text-decoration: none;">armatransport@seznam.cz</a></p>
+                    </address>
+                </div>
+                <div class="footer-column footer-map">
+                    <h4>NAŠE LOKACE</h4>
+                    <iframe src="https://maps.google.com/maps?q=Kaprova%2042%2F14%2C%20Praha&t=&z=15&ie=UTF8&iwloc=&output=embed" width="250" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa sídla firmy"></iframe>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>⚠️ TOTO JE ŠKOLNÍ PROJEKT. Obsah webu není oficiální a slouží pouze ke studijním účelům.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            const icon = document.querySelector('.theme-icon');
+            icon.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+        }
+        function initTheme() {
+            const saved = localStorage.getItem('theme') || 'light';
+            const html = document.documentElement;
+            const icon = document.querySelector('.theme-icon');
+            html.setAttribute('data-theme', saved);
+            icon.textContent = saved === 'dark' ? '🌙' : '☀️';
+        }
+        initTheme();
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            const isActive = navMenu.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', isActive);
+        }
+        const slides = document.querySelectorAll('.carouselSlide');
+        let currentSlide = 0;
+        function showSlide(index) {
+            if (slides.length === 0 || !slides[index]) return;
+            slides[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+        function nextSlide() {
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        function prevSlide() {
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+    </script>
+</body>
+</html>

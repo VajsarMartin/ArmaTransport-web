@@ -1,0 +1,862 @@
+/* =========================================
+   1. NASTAVENÍ A PROMĚNNÉ (DESIGN TOKENS)
+   ========================================= */
+:root {
+    /* -- BARVY (Vysvětlivky použití) -- */
+    --color-bg-primary: #ffffff;      /* Hlavní pozadí stránky (bílá) */
+    --color-bg-secondary: #f5f5f5;    /* Pozadí sekcí a karet (světle šedá) */
+    --color-text-primary: #000001ff;  /* Hlavní text a nadpisy (černá) */
+    --color-text-secondary: #666666;  /* Doplňkový text, popisky (šedá) */
+    --color-primary: #f7df01ff;       /* Firemní ŽLUTÁ (navigace, tlačítka, aktivní prvky) */
+    --color-secondary: #000001ff;     /* Firemní ČERNÁ (patička, ohraničení) */
+    --color-border: rgba(0, 0, 0, 0.1); /* Jemné linky a stíny */
+    
+    /* -- ROZMĚRY -- */
+    --navHeight: 10vh; /* Výška horní lišty (10% výšky okna) */
+    
+    /* -- MEZERY (SPACING) -- */
+    /* Používáme násobky, aby vše lícovalo */
+    --base-spacing: 1rem; /* Základ = 16px */
+    
+    --spacing-xs: calc(var(--base-spacing) * 0.5);  /* 0.5rem - Malé mezery (tlačítka, popisky) */
+    --spacing-sm: var(--base-spacing);              /* 1rem   - Standardní odsazení */
+    --spacing-md: calc(var(--base-spacing) * 2);    /* 2rem   - Odsazení uvnitř karet */
+    --spacing-lg: calc(var(--base-spacing) * 3);    /* 3rem   - Mezery mezi sekcemi */
+    --spacing-xl: calc(var(--base-spacing) * 5);    /* 5rem   - Velké odsazení hlavních sekcí */
+
+    /* -- TYPOGRAFIE (VELIKOSTI PÍSMA) -- */
+    --text-xs: 0.9rem;   /* Malé popisky (např. ve specifikacích) */
+    --text-base: 1rem;   /* Běžný text odstavců */
+    --text-md: 1.2rem;   /* Podnadpisy, odkazy v menu */
+    --text-lg: 1.5rem;   /* Nadpisy karet */
+    --text-xl: 2.5rem;   /* Hlavní nadpisy sekcí */
+    --text-hero: 3.5rem; /* Obří nadpis na úvodní fotce */
+
+    /* -- DESIGN PRVKY -- */
+    --radius-sm: 0.5rem;   /* Mírně zaoblené rohy (tlačítka) */
+    --radius-md: 1rem;     /* Více zaoblené rohy (karty) */
+    --radius-round: 50%;   /* Kruh (přepínač motivu) */
+}
+
+/* -- BAREVNÁ SCHÉMATA PRO TMAVÝ REŽIM -- */
+html[data-theme="dark"] {
+    --color-bg-primary: #1a1a1a;      /* Tmavé pozadí */
+    --color-bg-secondary: #2d2d2d;    /* Tmavší šedá pro karty */
+    --color-text-primary: #ffffff;    /* Bílý text */
+    --color-text-secondary: #cccccc;  /* Světle šedý text */
+    --color-primary: #f7df01ff;       /* Žlutá zůstává stejná (identita) */
+    --color-secondary: #ffffff;       /* Černá se mění na bílou (pro kontrast) */
+    --color-border: rgba(255, 255, 255, 0.1); /* Světlé linky */
+}
+
+/* =========================================
+   2. ZÁKLADNÍ NASTAVENÍ (RESET)
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Padding nezvětšuje element */
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none; /* Žádné podtržení odkazů */
+}
+
+body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease; /* Plynulé přepínání barev */
+    padding-top: var(--navHeight); /* Odsazení obsahu pod fixním menu */
+    overflow-x: hidden; /* Zabraňuje horizontálnímu posuvníku */
+}
+
+/* =========================================
+   3. NAVIGACE
+   ========================================= */
+.navbar {
+    width: 100%;
+    background-color: var(--color-primary);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    min-height: var(--navHeight);
+}
+
+.nav-container {
+    min-height: var(--navHeight);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 100%;
+    padding: 0 var(--spacing-md);
+}
+
+.logo {
+    height: var(--navHeight);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 0;
+    flex: 1;
+    margin-left: var(--spacing-md);
+    min-height: var(--navHeight);
+    align-items: center;
+}
+
+.nav-menu li {
+    min-height: var(--navHeight);
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu li a {
+    display: flex;
+    align-items: center;
+    min-height: var(--navHeight);
+    padding: 0 3vh;
+    color: #000001ff; /* V menu chceme vždy černou, i v dark mode */
+    transition: all 0.15s ease-in;
+    white-space: nowrap;
+}
+
+.nav-menu li a:hover {
+    color: var(--color-primary);
+    background-color: #000001ff;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-shrink: 0;
+}
+
+/* Tlačítko Dark/Light mode */
+.theme-toggle {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #000001ff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    color: #ffffff;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-round);
+    width: 45px;
+    height: 45px;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.15);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Hamburger menu (mobil) */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: #000001ff;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* =========================================
+   4. CAROUSEL (SLIDER)
+   ========================================= */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    overflow: hidden;
+}
+
+.carousel {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow-x: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.carouselSlide {
+    scroll-snap-align: center;
+    height: 100%;
+    min-width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.carouselSlide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.7);
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 5;
+    padding: var(--spacing-md);
+    width: 90%;
+    max-width: 1000px;
+}
+
+.slide-overlay h1 {
+    font-size: var(--text-hero);
+    margin-bottom: var(--spacing-sm);
+    font-weight: bold;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+}
+
+.slide-overlay p {
+    font-size: 1.8rem;
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+    font-weight: 300;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--color-primary);
+    border: none;
+    font-size: 4rem;
+    padding: 0;
+    padding-bottom: 10px;
+    width: 70px;
+    height: 100px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.carousel-btn:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.carousel-btn.prev { left: 2vw; }
+.carousel-btn.next { right: 2vw; }
+
+/* =========================================
+   5. KONTEJNER
+   ========================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* =========================================
+   6. STYLY NADPISŮ A SEKCIÍ
+   ========================================= */
+.section-title {
+    font-size: var(--text-xl);
+    color: var(--color-text-primary);
+    text-align: center;
+    margin-bottom: var(--spacing-xs);
+    font-weight: bold;
+}
+
+.section-subtitle {
+    font-size: var(--text-md);
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Nadpis s podtržením (použitý na podstránkách) */
+.section-title-minor {
+    font-size: 2rem;
+    color: var(--color-text-primary);
+    margin-top: var(--spacing-lg); 
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: var(--spacing-xs);
+}
+
+/* =========================================
+   7. GRID KARTY (Služby, Certifikáty)
+   ========================================= */
+.certificates-section {
+    padding: var(--spacing-xl) var(--spacing-md);
+    background-color: var(--color-bg-secondary);
+    transition: background-color 0.3s ease;
+}
+
+.certificates-grid {
+    display: grid;
+    /* Responzivní mřížka: sloupce se přizpůsobí šířce */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.certificate-card {
+    background-color: var(--color-bg-primary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    text-align: center;
+    box-shadow: 0 2px 10px var(--color-border);
+    transition: all 0.3s ease;
+    border: 1px solid var(--color-border);
+}
+
+.certificate-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px var(--color-border);
+}
+
+.certificate-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.certificate-card h3 {
+    font-size: var(--text-lg);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.certificate-card p {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.6;
+}
+
+.certificate-link {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: #000001ff;
+    padding: 0.8rem 2rem;
+    border-radius: var(--radius-sm);
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.certificate-link:hover {
+    background-color: #000001ff;
+    color: var(--color-primary);
+}
+
+.certificates-footer {
+    text-align: center;
+}
+
+.view-all-link {
+    display: inline-block;
+    font-size: var(--text-md);
+    color: var(--color-text-primary);
+    font-weight: bold;
+    padding: 1rem 2rem;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+}
+
+.view-all-link:hover {
+    background-color: var(--color-primary);
+    color: #000001ff;
+}
+
+/* =========================================
+   8. SEKCE O NÁS & STATISTIKY
+   ========================================= */
+.about-section {
+    padding: var(--spacing-xl) var(--spacing-md);
+    background-color: var(--color-bg-primary);
+    transition: background-color 0.3s ease;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+}
+
+.about-text {
+    font-size: var(--text-md);
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+}
+
+.about-link {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: #000001ff;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-sm);
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: var(--spacing-sm);
+    border: none;
+    cursor: pointer;
+}
+
+.about-link:hover {
+    background-color: #000001ff;
+    color: var(--color-primary);
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.stat-item {
+    text-align: center;
+    padding: var(--spacing-md);
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    transition: all 0.3s ease;
+}
+
+.stat-number {
+    font-size: var(--text-xl);
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+    font-size: var(--text-base);
+    color: var(--color-text-primary);
+}
+
+/* =========================================
+   9. PATIČKA (FOOTER)
+   ========================================= */
+.footer {
+    background-color: var(--color-secondary);
+    color: var(--color-bg-primary);
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html[data-theme="dark"] .footer {
+    background-color: #0a0a0a;
+    color: #ffffff;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-column h4 {
+    font-size: var(--text-md);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-primary);
+}
+
+.footer-column p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+    color: inherit;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-column ul li a {
+    color: inherit;
+    opacity: 0.8;
+    transition: opacity 0.3s ease, color 0.3s ease;
+    display: inline-block;
+}
+
+.footer-column ul li a:hover {
+    color: var(--color-primary);
+    opacity: 1;
+}
+
+.footer-map iframe {
+    width: 100%;
+    height: 250px;
+    border-radius: var(--radius-sm);
+    border: none;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--spacing-md);
+    text-align: center;
+    opacity: 0.7;
+    font-size: 0.95rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================================
+   10. PODSTRÁNKY (Společné styly)
+   ========================================= */
+.page-content {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-bg-primary);
+    min-height: 50vh;
+    transition: background-color 0.3s ease;
+}
+
+.page-content h1 {
+    font-size: var(--text-xl);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xs);
+    border-bottom: 3px solid var(--color-primary);
+    padding-bottom: var(--spacing-xs);
+    display: inline-block;
+}
+
+.contact-section-title {
+    font-size: 2rem;
+    color: var(--color-text-primary);
+    margin-top: var(--spacing-md);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: var(--spacing-xs);
+}
+
+/* =========================================
+   11. KONTAKTNÍ KARTY (Stránka Kontakt)
+   ========================================= */
+.contact-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg); 
+}
+
+.contact-card {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 2.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px var(--color-border);
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px var(--color-border);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-primary);
+}
+
+.contact-card h3 {
+    font-size: 1.5rem;
+    color: var(--color-text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.card-role {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.card-contact-info p {
+    font-size: 1.1rem;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.6;
+}
+
+.card-contact-info a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.card-contact-info a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* =========================================
+   12. GALERIE (Stránka Vozový park)
+   ========================================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: var(--spacing-md); 
+}
+
+.gallery-item {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 4px 15px var(--color-border);
+    background-color: var(--color-bg-secondary);
+    aspect-ratio: 16 / 9; /* Vynutí formát 16:9 */
+}
+
+.gallery-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* =========================================
+   13. SPECIFIKACE NÁVĚSŮ (Technické boxy)
+   ========================================= */
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    background-color: var(--color-bg-secondary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.spec-item {
+    text-align: center;
+    padding: var(--spacing-sm);
+    background-color: var(--color-bg-primary);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+}
+
+.spec-label {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xs);
+    font-weight: bold;
+    text-transform: uppercase; 
+}
+
+.spec-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+/* =========================================
+   14. DOKUMENTY KE STAŽENÍ (Stránka Dokumenty)
+   ========================================= */
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.document-card {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: all 0.3s ease;
+    height: 100%; 
+}
+
+.document-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px var(--color-border);
+    background-color: var(--color-bg-primary);
+    border-color: var(--color-primary);
+}
+
+.doc-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.document-card h3 {
+    font-size: 1.3rem;
+    color: var(--color-text-primary);
+    margin-bottom: 0.8rem;
+}
+
+.document-card p {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+    flex-grow: 1; /* Roztáhne text, aby tlačítko bylo vždy dole */
+}
+
+.doc-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-primary);
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    width: 100%;
+}
+
+.doc-download-btn:hover {
+    background-color: var(--color-primary);
+    color: #000001ff;
+}
+
+/* =========================================
+   15. RESPONZIVNÍ DESIGN (MOBIL & TABLET)
+   ========================================= */
+@media screen and (max-width: 1024px) {
+    .hamburger {
+        display: flex; /* Zobrazit hamburger */
+    }
+    
+    .nav-menu {
+        position: absolute;
+        top: var(--navHeight);
+        left: 0;
+        width: 100%;
+        min-height: auto;
+        max-height: 0; /* Menu je zavřené */
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+        flex-direction: column; /* Položky pod sebe */
+        margin: 0;
+        padding: 0;
+        background-color: var(--color-primary);
+        align-items: stretch;
+    }
+    
+    .nav-menu.active {
+        max-height: 2000px; /* Otevřít menu */
+    }
+    
+    .nav-menu li {
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .nav-menu li a {
+        width: 100%;
+        min-height: auto;
+        height: auto;
+        padding: 2.5vh 3vh;
+        font-size: 1.1rem;
+    }
+    
+    .carousel-container {
+        height: 50vh; /* Menší výška na tabletu */
+    }
+    
+    .slide-overlay h1 {
+        font-size: 2.5rem;
+    }
+    
+    .carousel-btn {
+        font-size: 2.5rem;
+        width: 50px;
+        height: 70px;
+    }
+    
+    .about-content, .footer-content {
+        grid-template-columns: 1fr; /* Sloupce pod sebe */
+        gap: var(--spacing-md);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .theme-toggle {
+        font-size: 1.2rem;
+    }
+    
+    .carousel-container {
+        height: 40vh; /* Ještě menší na mobilu */
+    }
+    
+    .slide-overlay h1 {
+        font-size: 1.8rem;
+    }
+}

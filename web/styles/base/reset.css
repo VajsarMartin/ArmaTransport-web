@@ -1,0 +1,22 @@
+* {
+    margin: 0;
+    padding: 0;
+    /* Box-sizing zajistí, že padding nerozšiřuje element */
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none;
+}
+
+body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    /* Plynulý přechod barev při změně tématu */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    padding-top: var(--navHeight);
+    overflow-x: hidden; /* Prevence horizontálního posuvníku */
+}
+
+/* Třída pro zamezení probliknutí (FOUC) při načítání */
+body.preload {
+    transition: none !important;
+}

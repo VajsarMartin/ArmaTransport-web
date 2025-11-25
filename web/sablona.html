@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Nová stránka - Arma Transport</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            
+            <a href="index.html" class="logo-link" aria-label="Arma Transport - Domů">
+                <img class="logo" src="logo.svg" alt="Arma Transport Logo">
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="sluzby.html">Služby</a></li>
+                <li><a href="o-nas.html">O nás</a></li>
+                <li><a href="vozovy-park.html">Vozový park</a></li>
+                <li><a href="kariera.html">Kariéra</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+            
+            <div class="nav-right">
+                <button class="theme-toggle" onclick="toggleTheme()" title="Přepnout světlý/tmavý režim" aria-label="Přepnout světlý/tmavý režim">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                
+                <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Otevřít/zavřít menu" aria-controls="navMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="container">
+            <h1>Sem přijde nadpis nové stránky</h1>
+            <p>A tady bude její obsah...</p>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>ARMA TRANSPORT</h4>
+                    <p>Vedoucí poskytovatel logistických služeb v České republice.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>RYCHLÉ ODKAZY</h4>
+                    <ul>
+                        <li><a href="index.html">Domů</a></li>
+                        <li><a href="sluzby.html">Služby</a></li>
+                        <li><a href="vozovy-park.html">Vozový park</a></li>
+                        <li><a href="o-nas.html">O nás</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>KONTAKT</h4>
+                    <address style="font-style: normal;">
+                        <p>📍 Sídlo: Armadní 1234, Praha 5, 150 00</p>
+                        <p>📞 Tel: <a href="tel:+420777123456" style="color: inherit; text-decoration: none;">+420 777 123 456</a></p>
+                        <p>✉️ Email: <a href="mailto:info@armatransport.cz" style="color: inherit; text-decoration: none;">info@armatransport.cz</a></p>
+                    </address>
+                </div>
+
+                <div class="footer-column footer-map">
+                    <h4>NAŠE LOKACE</h4>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.3937905146466!2d14.394627776738281!3d50.05080897149428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b94e8e1234567%3A0xabcdef1234567890!2sPraha%205!5e0!3m2!1scs!2scz!4v1234567890123" width="250" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa naší lokace"></iframe>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 Arma Transport. Všechna práva vyhrazena.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const icon = document.querySelector('.theme-icon');
+            icon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem('theme') || 'light';
+            const html = document.documentElement;
+            const icon = document.querySelector('.theme-icon');
+            
+            html.setAttribute('data-theme', saved);
+            icon.textContent = saved === 'dark' ? '☀️' : '🌙';
+        }
+
+        initTheme();
+
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            const isActive = navMenu.classList.toggle('active');
+            
+            hamburger.setAttribute('aria-expanded', isActive);
+        }
+
+        // Funkce pro carousel (nextSlide, prevSlide) zde mohou zůstat,
+        // i když na této stránce carousel není. Nebudou ničemu vadit
+        // a nemusíš řešit, které skripty kam patří.
+        const slides = document.querySelectorAll('.carouselSlide');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            // Pojistka, pokud by slides neexistovaly
+            if (slides.length === 0) return;
+            slides[index].scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'nearest', 
+                inline: 'center' 
+            });
+        }
+
+        function nextSlide() {
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+    </script>
+</body>
+</html>

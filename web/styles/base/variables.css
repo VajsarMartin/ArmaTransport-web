@@ -1,0 +1,46 @@
+:root {
+    /* -- BARVY -- */
+    --color-bg-primary: #ffffff;      /* Hlavní pozadí */
+    --color-bg-secondary: #f5f5f5;    /* Pozadí sekcí (světle šedá) */
+    --color-text-primary: #000001ff;  /* Hlavní text */
+    --color-text-secondary: #666666;  /* Doplňkový text */
+    --color-primary: #f7df01ff;       /* Firemní žlutá (akcent) */
+    --color-secondary: #000001ff;     /* Firemní černá */
+    --color-border: rgba(0, 0, 0, 0.1);
+    
+    /* -- ROZMĚRY -- */
+    --navHeight: 10vh; /* 10% výšky okna */
+    
+    /* -- MEZERY (SPACING) -- */
+    /* Použití REM jednotek pro lepší responzivitu a přístupnost */
+    --base-spacing: 1rem; 
+    --spacing-xs: calc(var(--base-spacing) * 0.5);
+    --spacing-sm: var(--base-spacing);
+    --spacing-md: calc(var(--base-spacing) * 2);
+    --spacing-lg: calc(var(--base-spacing) * 3);
+    --spacing-xl: calc(var(--base-spacing) * 5);
+
+    /* -- TYPOGRAFIE -- */
+    --text-xs: 0.9rem;
+    --text-base: 1rem;
+    --text-md: 1.2rem;
+    --text-lg: 1.5rem;
+    --text-xl: 2.5rem;
+    --text-hero: 3.5rem;
+
+    /* -- DESIGN -- */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-round: 50%;
+}
+
+/* Přepis proměnných pro Tmavý režim */
+html[data-theme="dark"] {
+    --color-bg-primary: #1a1a1a;
+    --color-bg-secondary: #2d2d2d;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #cccccc;
+    --color-primary: #f7df01ff;
+    --color-secondary: #ffffff;
+    --color-border: rgba(255, 255, 255, 0.1);
+}
